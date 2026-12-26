@@ -33,24 +33,12 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths"></meta-data>
         </provider>
-        <!-- Lance la chaîne choisie dans Loopix TV, si l'utilisateur l'active dans l'accessibilité -->
-        <service
-            android:name=".LoopixService"
-            android:exported="true"
-            android:label="@string/app_name"
-            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
-            <intent-filter>
-                <action android:name="android.accessibilityservice.AccessibilityService" />
-            </intent-filter>
-            <meta-data
-                android:name="android.accessibilityservice"
-                android:resource="@xml/loopix_service" />
-        </service>
     </application>
 
-    <!-- Visibilité des paquets (Android 11+) : Loopix TV à ouvrir -->
+    <!-- Visibilité des paquets (Android 11+) : Loopix TV à ouvrir, MacroDroid à prévenir -->
     <queries>
         <package android:name="com.looman.iptv" />
+        <package android:name="com.arlosoft.macrodroid" />
     </queries>
 
     <!-- Permissions -->

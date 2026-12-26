@@ -12,9 +12,11 @@ Les nouvelles versions s'installent par-dessus l'ancienne, favoris conservés.
 
 ## Ouvrir une chaîne dans Loopix TV
 
-Touche le bouton ▶ d'une chaîne : son nom est copié et Loopix TV (`com.looman.iptv`) s'ouvre.
+Touche le bouton ▶ d'une chaîne : son nom est copié et Loopix TV (`com.looman.iptv`) s'ouvre. Les noms qui diffèrent dans Loopix sont dans `LOOPIX_NAMES` (`www/index.html`).
 
-Si le service d'accessibilité « Mon Prog Rugby » est activé (proposé au premier appui), l'appli ouvre la recherche de Loopix, tape le nom et lance la chaîne française correspondante. Si elle n'en trouve pas, elle laisse les résultats à l'écran. Le service n'agit que dans Loopix, après un appui sur ▶.
+L'appli prévient aussi MacroDroid, qui peut faire la recherche. Déclencheur « Intent Received » : action `app.monprog.OUVRIR_CHAINE`, paramètres `chaine` (nom à chercher) et `lancer` (`oui` ou `non` : toucher le premier résultat, ou laisser choisir).
+
+Ne pas déclarer de service d'accessibilité dans l'appli : Play Protect bloque alors l'installation de l'APK.
 
 ## Compiler
 
