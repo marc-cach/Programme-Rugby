@@ -201,6 +201,7 @@ function chanBtn(c) {
 // Noms des chaînes dans Loopix quand ils diffèrent du programme. list : plusieurs chaînes possibles, à choisir dans les résultats
 const LOOPIX_NAMES = [
   [/^Ligue 1\+/i, "LIGUE 1 EVENT", true],
+  [/^bein sports? max\s*(\d+)$/i, "BEIN SPORT MAX $1", false],
   [/^bein\s*(\d+)$/i, "beIN SPORTS $1", false]
 ];
 function loopixName(channel) {
