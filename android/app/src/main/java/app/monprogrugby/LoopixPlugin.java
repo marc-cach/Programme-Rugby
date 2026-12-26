@@ -23,6 +23,9 @@ public class LoopixPlugin extends Plugin {
     private static final String MACRO_EXTRA = "chaine";
     // « oui » : lancer le premier résultat ; « non » : s'arrêter sur la liste, plusieurs chaînes possibles
     private static final String MACRO_PLAY = "lancer";
+    // « ouvert » (grand écran d'un téléphone pliant) ou « ferme » : les positions des boutons diffèrent
+    private static final String MACRO_SCREEN = "ecran";
+    private static final int LARGE_SCREEN_DP = 600;
 
     /** open({ channel, list }) -> { copied, opened } ; opened = false si Loopix n'est pas installé. */
     @PluginMethod
@@ -58,6 +61,8 @@ public class LoopixPlugin extends Plugin {
             intent.setPackage(MACRO_PACKAGE);
             intent.putExtra(MACRO_EXTRA, channel);
             intent.putExtra(MACRO_PLAY, list ? "non" : "oui");
+            boolean large = getActivity().getResources().getConfiguration().smallestScreenWidthDp >= LARGE_SCREEN_DP;
+            intent.putExtra(MACRO_SCREEN, large ? "ouvert" : "ferme");
             getContext().sendBroadcast(intent);
         } catch (RuntimeException e) {
             // L'ouverture de Loopix ne doit pas échouer à cause de la macro

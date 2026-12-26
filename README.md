@@ -14,7 +14,7 @@ Les nouvelles versions s'installent par-dessus l'ancienne, favoris conservés.
 
 Touche le bouton ▶ d'une chaîne : son nom est copié et Loopix TV (`com.looman.iptv`) s'ouvre. Les noms qui diffèrent dans Loopix sont dans `LOOPIX_NAMES` (`www/index.html`).
 
-L'appli prévient aussi MacroDroid, qui peut faire la recherche. Déclencheur « Intent Received » : action `app.monprog.OUVRIR_CHAINE`, paramètres `chaine` (nom à chercher) et `lancer` (`oui` ou `non` : toucher le premier résultat, ou laisser choisir).
+L'appli prévient aussi MacroDroid, qui peut faire la recherche. Déclencheur « Intent Received » : action `app.monprog.OUVRIR_CHAINE`, paramètres `chaine` (nom à chercher), `lancer` (`oui` ou `non` : toucher le premier résultat, ou laisser choisir) et `ecran` (`ouvert` ou `ferme`, pour un téléphone pliant).
 
 Ne pas déclarer de service d'accessibilité dans l'appli : Play Protect bloque alors l'installation de l'APK.
 
