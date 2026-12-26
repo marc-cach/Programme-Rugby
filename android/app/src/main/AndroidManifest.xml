@@ -35,9 +35,10 @@
         </provider>
     </application>
 
-    <!-- Loopix TV : visibilité du paquet nécessaire pour l'ouvrir (Android 11+) -->
+    <!-- Visibilité des paquets (Android 11+) : Loopix TV à ouvrir, MacroDroid à prévenir -->
     <queries>
         <package android:name="com.looman.iptv" />
+        <package android:name="com.arlosoft.macrodroid" />
     </queries>
 
     <!-- Permissions -->

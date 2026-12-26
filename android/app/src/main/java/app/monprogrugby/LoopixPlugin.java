@@ -12,11 +12,15 @@ import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 
-/** Copie le nom d'une chaîne dans le presse-papiers puis ouvre Loopix TV. */
+/** Copie le nom d'une chaîne, ouvre Loopix TV et prévient MacroDroid, qui peut lancer la recherche. */
 @CapacitorPlugin(name = "Loopix")
 public class LoopixPlugin extends Plugin {
 
     private static final String LOOPIX_PACKAGE = "com.looman.iptv";
+    // À reprendre tel quel dans le déclencheur « Intent Received » de MacroDroid
+    private static final String MACRO_PACKAGE = "com.arlosoft.macrodroid";
+    private static final String MACRO_ACTION = "app.monprog.OUVRIR_CHAINE";
+    private static final String MACRO_EXTRA = "chaine";
 
     /** open({ channel }) -> { copied, opened } ; opened = false si Loopix n'est pas installé. */
     @PluginMethod
@@ -25,7 +29,9 @@ public class LoopixPlugin extends Plugin {
         getActivity().runOnUiThread(() -> {
             JSObject result = new JSObject();
             result.put("copied", copy(channel));
-            result.put("opened", launch());
+            boolean opened = launch();
+            result.put("opened", opened);
+            if (opened) notifyMacro(channel);
             call.resolve(result);
         });
     }
@@ -39,6 +45,19 @@ public class LoopixPlugin extends Plugin {
             return true;
         } catch (RuntimeException e) {
             return false;
+        }
+    }
+
+    /** Sans effet si MacroDroid n'est pas installé ou n'a pas de macro pour cette action. */
+    private void notifyMacro(String channel) {
+        if (channel == null || channel.isEmpty()) return;
+        try {
+            Intent intent = new Intent(MACRO_ACTION);
+            intent.setPackage(MACRO_PACKAGE);
+            intent.putExtra(MACRO_EXTRA, channel);
+            getContext().sendBroadcast(intent);
+        } catch (RuntimeException e) {
+            // L'ouverture de Loopix ne doit pas échouer à cause de la macro
         }
     }
 
