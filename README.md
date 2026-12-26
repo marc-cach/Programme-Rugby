@@ -10,6 +10,12 @@ Programme des matchs de rugby à la télé, avec équipes favorites et classemen
 
 Les nouvelles versions s'installent par-dessus l'ancienne, favoris conservés.
 
+## Ouvrir une chaîne dans Loopix TV
+
+Touche le bouton ▶ d'une chaîne : son nom est copié et Loopix TV (`com.looman.iptv`) s'ouvre.
+
+Si le service d'accessibilité « Mon Prog Rugby » est activé (proposé au premier appui), l'appli ouvre la recherche de Loopix, tape le nom et lance la chaîne française correspondante. Si elle n'en trouve pas, elle laisse les résultats à l'écran. Le service n'agit que dans Loopix, après un appui sur ▶.
+
 ## Compiler
 
 Chaque push sur `main` lance le workflow GitHub Actions « Compiler l'APK », qui publie l'APK dans une nouvelle release.

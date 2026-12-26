@@ -109,6 +109,13 @@ footer a{color:var(--accent)}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);margin-top:10px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .rk{font-size:11px;font-weight:700;color:var(--muted);margin-left:4px}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.sheet>div{max-width:440px;max-height:100%;overflow:auto;box-sizing:border-box;padding:18px;border-radius:12px;background:var(--surface);color:var(--fg)}
+.sheet h2{font:700 22px var(--display);text-transform:uppercase;margin:0 0 8px}
+.sheet p,.sheet ol{margin:0 0 12px}.sheet ol{padding-left:20px}
+.sheet button{display:block;width:100%;margin-top:8px;padding:11px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--fg);font:600 15px var(--body);cursor:pointer}
+.sheet #autoOn{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+footer button{background:none;border:0;padding:6px 0;font:inherit;color:var(--accent);text-decoration:underline;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:9px 14px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:calc(100% - 32px)}
 .toast.show{opacity:1}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
@@ -127,6 +134,13 @@ footer a{color:var(--accent)}
 </div></header>
 
 <main class="wrap" id="main"></main>
+<div class="sheet" id="auto" hidden><div role="dialog" aria-modal="true" aria-labelledby="autoT">
+  <h2 id="autoT">Lancer la chaîne tout seul ?</h2>
+  <p>Mon Prog Rugby peut chercher la chaîne dans Loopix TV et la lancer à ta place. Il faut l’autoriser une fois dans l’accessibilité d’Android. Il n’agit que dans Loopix, après un appui sur ▶.</p>
+  <ol><li>Touche « Activer ».</li><li>Ouvre « Applications installées », puis « Mon Prog Rugby ».</li><li>Allume l’interrupteur et reviens ici.</li></ol>
+  <p class="hint">Si Android refuse (« paramètre restreint ») : touche « Infos de l’appli », puis ⋮ en haut à droite, « Autoriser les paramètres restreints », et recommence.</p>
+  <button id="autoOn">Activer</button><button id="autoInfo">Infos de l’appli</button><button id="autoSkip">Fermer</button>
+</div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="data.js"></script>
@@ -198,14 +212,17 @@ function chanBtn(c) {
   if (c === "?") return `<span class="pill">?</span>`;
   return `<button class="pill${free ? " free" : ""}" data-chan="${esc(c)}" aria-label="Copier ${esc(c)} et ouvrir Loopix TV">▶ ${label}</button>`;
 }
-// Copie le nom de la chaîne et ouvre Loopix TV (plugin natif LoopixPlugin.java)
-async function openLoopix(channel) {
-  const cap = window.Capacitor, plugin = cap && cap.Plugins && cap.Plugins.Loopix;
+// Copie le nom de la chaîne et ouvre Loopix TV (LoopixPlugin.java) ; LoopixService.java lance la chaîne si l'utilisateur l'a activé
+const loopix = () => window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Loopix;
+let autoChannel = "";
+async function openLoopix(channel, skipAsk) {
+  const plugin = loopix();
   if (plugin) {
     try {
+      if (!skipAsk && !store.get("mpr.noauto", false) && !(await plugin.status()).enabled) return showAuto(channel);
       const r = await plugin.open({ channel });
       const copied = r.copied ? "« " + channel + " » copié" : "Copie impossible";
-      toast(r.opened ? copied : copied + " · Loopix TV n’est pas installé");
+      toast(!r.opened ? copied + " · Loopix TV n’est pas installé" : r.auto ? "Recherche de « " + channel + " »…" : copied);
     } catch { toast("Impossible d’ouvrir Loopix TV"); }
     return;
   }
@@ -213,6 +230,18 @@ async function openLoopix(channel) {
   try { await navigator.clipboard.writeText(channel); toast("« " + channel + " » copié"); }
   catch { toast("Copie impossible"); }
 }
+function showAuto(channel) {
+  autoChannel = channel;
+  $("#autoSkip").textContent = channel ? "Ouvrir sans automatisme" : "Fermer";
+  $("#auto").hidden = false;
+}
+$("#auto").addEventListener("click", e => {
+  const id = e.target.id, plugin = loopix();
+  if (id === "auto") $("#auto").hidden = true;
+  if (id === "autoOn") { $("#auto").hidden = true; store.set("mpr.noauto", false); plugin.openAccessibility().catch(() => toast("Paramètres introuvables")); }
+  if (id === "autoInfo") plugin.openAppInfo().catch(() => toast("Paramètres introuvables"));
+  if (id === "autoSkip") { $("#auto").hidden = true; if (autoChannel) { store.set("mpr.noauto", true); openLoopix(autoChannel, true); } }
+});
 function row(m) {
   const vs = m.multi ? `<span>${esc(m.home)}</span>` : `${teamBtn(m.home)} – ${teamBtn(m.away)}`;
   const cat = m.cat ? `<span class="cat">${esc(m.cat)}</span>` : "";
@@ -324,7 +353,7 @@ function render() {
   const hadFocus = document.activeElement && document.activeElement.id === "q";
   const pos = hadFocus ? document.activeElement.selectionStart : 0;
   $("#main").innerHTML = (view === "mine" ? renderMine() : view === "all" ? renderAll() : view === "rank" ? renderRank() : renderTeams())
-    + (view === "rank" ? `<footer>Classement lu sur sports.orange.fr${RANK.updated ? " le " + RANK.updated : ""}. Il s’actualise à l’ouverture de l’onglet (bouton ↻ pour forcer).${rankStatus ? "<br><strong>" + esc(rankStatus) + "</strong>" : ""}</footer>` : `<footer>Programme lu sur agendatv-rugby.com le ${UPDATED}, jusqu’au ${LAST}. Il s’actualise à chaque ouverture de l’appli (bouton ↻ pour forcer). Horaires à l’heure de Paris.${status ? "<br><strong>" + esc(status) + "</strong>" : ""}</footer>`);
+    + (view === "rank" ? `<footer>Classement lu sur sports.orange.fr${RANK.updated ? " le " + RANK.updated : ""}. Il s’actualise à l’ouverture de l’onglet (bouton ↻ pour forcer).${rankStatus ? "<br><strong>" + esc(rankStatus) + "</strong>" : ""}</footer>` : `<footer>Programme lu sur agendatv-rugby.com le ${UPDATED}, jusqu’au ${LAST}. Il s’actualise à chaque ouverture de l’appli (bouton ↻ pour forcer). Horaires à l’heure de Paris.${loopix() ? `<br><button data-auto>Lancement automatique dans Loopix</button>` : ""}${status ? "<br><strong>" + esc(status) + "</strong>" : ""}</footer>`);
   if (hadFocus) { const i = $("#q"); i.focus(); i.setSelectionRange(pos, pos); }
 }
 
@@ -334,6 +363,7 @@ document.querySelector("nav").addEventListener("click", e => {
   if (view === "rank" && Date.now() - rankFetch > 30 * 60 * 1000) refreshRank(false);
 });
 $("#main").addEventListener("click", e => {
+  if (e.target.closest("[data-auto]")) return showAuto("");
   const ch = e.target.closest("[data-chan]"); if (ch) return openLoopix(ch.dataset.chan);
   const t = e.target.closest("[data-team]"); if (t) return toggleTeam(t.dataset.team);
   const c = e.target.closest("[data-comp]"); if (c) return toggleComp(c.dataset.comp);
