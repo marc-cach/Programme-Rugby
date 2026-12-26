@@ -1,0 +1,61 @@
+52 matchs
+== 2026-12-27
+14:00|Pau|Clermont|Canal+ Sport / Canal+|Top 14
+16:00|Perpignan|Lyon OU|Canal+ Sport / Canal+|Top 14
+16:00|Vannes|La Rochelle|Canal+ / Canal+ Live|Top 14
+16:00|Castres|UBB Bordeaux|Canal+ Live / Canal+|Top 14
+16:00|Montpellier|Bayonne|Canal+ Live / Canal+|Top 14
+18:05|Racing 92|Stade Francais|Canal+ Sport|Top 14
+21:05|Toulouse|Toulon|Canal+|Top 14
+== 2027-01-02
+14:30|La Rochelle|Pau|Canal+ Sport|Top 14
+16:35|UBB Bordeaux|Perpignan|Canal+ / Canal+ Live|Top 14
+16:35|Clermont|Vannes|Canal+ / Canal+ Live|Top 14
+16:35|Lyon OU|Racing 92|Canal+ / Canal+ Sport|Top 14
+16:35|Stade Francais|Castres|Canal+ / Canal+ Live|Top 14
+21:00|Bayonne|Toulouse|Canal+|Top 14
+== 2027-01-03
+21:05|Toulon|Montpellier|Canal+|Top 14
+== 2027-01-07
+21:00|Angouleme|Oyonnax|Canal+ Sport|Pro D2
+== 2027-01-08
+19:00|Colomiers|Brive|Canal+ Sport|Pro D2
+19:30|Agen|Nevers|Canal+ Live|Pro D2
+19:30|Grenoble|Beziers|Canal+ Live|Pro D2
+19:30|Narbonne|Montauban|Canal+ Live|Pro D2
+19:30|Nice|Dax|Canal+ Live|Pro D2
+21:00|Provence Rugby|Valence Romans|Canal+ Live|Pro D2
+21:00|Biarritz|Aurillac|Canal+ Sport|Pro D2
+21:00|Glasgow|Leicester|Bein|Champions Cup
+21:00|Dragons RFC|Bayonne|Bein3|Challenge Cup
+21:00|Newcastle Red Bulls|Trévise|Bein|Challenge Cup
+== 2027-01-09
+14:00|Gloucester|Stormers|Bein|Champions Cup
+14:00|The Sharks|Castres|Bein|Challenge Cup
+14:00|Edimbourg|Harlequins|Bein|Challenge Cup
+14:00|Toulon|Ospreys|Bein|Challenge Cup
+16:15|Exeter|La Rochelle|France 2 / Bein|Champions Cup
+16:15|Bulls|Bath|Bein|Champions Cup
+18:30|Leinster|Pau|Bein|Champions Cup
+18:30|Montpellier|Northampton|Bein1|Champions Cup
+21:00|Connacht|Toulouse|Bein|Champions Cup
+21:00|Stade Francais|Cardiff Blues|Bein|Champions Cup
+21:00|Scarlets|Lyon OU|Bein|Challenge Cup
+== 2027-01-10
+14:00|Racing 92|Bristol|Bein|Champions Cup
+14:00|Vannes|Black Lion|Bein|Challenge Cup
+14:00|Perpignan|Ulster|Bein|Challenge Cup
+16:15|Saracens|Emirates Lions|Bein|Champions Cup
+16:15|UBB Bordeaux|Munster|France 2 / Bein|Champions Cup
+18:30|Sale Sharks|Clermont|Bein|Champions Cup
+18:30|Zebre|Central Cheetahs|Bein|Challenge Cup
+== 2027-01-15
+19:00|Aurillac|Provence Rugby|Canal+ Sport|Pro D2
+19:30|Oyonnax|Narbonne|Canal+ Live|Pro D2
+19:30|Valence Romans|Grenoble|Canal+ Live|Pro D2
+19:30|Beziers|Colomiers|Canal+ Live|Pro D2
+19:30|Dax|Angouleme|Canal+ Live|Pro D2
+21:00|Montauban|Biarritz|Canal+ Sport|Pro D2
+21:00|Nevers|Nice|Canal+ Live|Pro D2
+21:00|Cardiff Blues|Montpellier|Bein|Champions Cup
+21:00|Harlequins|Toulon|Bein|Challenge Cup
