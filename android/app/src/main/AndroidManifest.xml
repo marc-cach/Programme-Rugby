@@ -35,6 +35,11 @@
         </provider>
     </application>
 
+    <!-- Loopix TV : visibilité du paquet nécessaire pour l'ouvrir (Android 11+) -->
+    <queries>
+        <package android:name="com.looman.iptv" />
+    </queries>
+
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
