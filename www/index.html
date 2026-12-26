@@ -201,6 +201,10 @@ function chanBtn(c) {
 // Noms des chaînes dans Loopix quand ils diffèrent du programme. list : plusieurs chaînes possibles, à choisir dans les résultats
 const LOOPIX_NAMES = [
   [/^Ligue 1\+/i, "LIGUE 1 EVENT", true],
+  // Le premier résultat serait sinon Canal+ Foot, Canal+ Sport 360 ou la version Caraïbes
+  [/^canal\+$/i, "FR| CANAL+ HD", false],
+  [/^canal\+ sport$/i, "CANAL+ SPORT HEVC", false],
+  [/^canal\+ live$/i, "CANAL+ LIVE", true],
   [/^bein sports? max\s*(\d+)$/i, "BEIN SPORT MAX $1", false],
   [/^bein\s*(\d+)$/i, "beIN SPORTS $1", false]
 ];
